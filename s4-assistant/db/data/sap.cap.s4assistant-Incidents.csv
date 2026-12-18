@@ -1,0 +1,4 @@
+ID;title;customerNumber;materialNumber;priority;status;urgency;description;resolutionNotes
+10000000-0000-0000-0000-000000000001;Production Line A Stoppage;1000100;MAT-PUMP-01;C;NEW;HIGH;Hydraulic pump pressure dropped to 0 psi during third shift.;Pending technician arrival
+10000000-0000-0000-0000-000000000002;Invoice Discrepancy on Billing Doc 9002134;1000200;MAT-VALVE-04;M;IN_PROCESS;MEDIUM;Price on invoice does not match agreed contract pricing.;Under finance review
+10000000-0000-0000-0000-000000000003;Inquiry on Delivery Schedule;1000100;MAT-PUMP-02;L;NEW;LOW;Customer inquiring when remaining 50 units will ship.;Waiting for warehouse update

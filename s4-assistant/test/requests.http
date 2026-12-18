@@ -1,0 +1,44 @@
+### 1. Get Service Document
+GET http://localhost:4004/odata/v4/incident/
+
+### 2. Get OData Metadata ($metadata)
+GET http://localhost:4004/odata/v4/incident/$metadata
+
+### 3. Read all Incidents (triggers .after('READ') title decoration)
+GET http://localhost:4004/odata/v4/incident/Incidents
+
+### 4. Read Incidents with OData Filter ($filter)
+GET http://localhost:4004/odata/v4/incident/Incidents?$filter=status eq 'NEW'&$select=ID,title,priority,customerNumber
+
+### 5. Execute Unbound Function: getSystemStatus
+GET http://localhost:4004/odata/v4/incident/getSystemStatus()
+
+### 6. Create a New Incident (triggers .before('CREATE') validation & auto-triage)
+POST http://localhost:4004/odata/v4/incident/Incidents
+Content-Type: application/json
+
+{
+  "title": "Severe network latency in warehouse SAP terminals",
+  "customerNumber": "1000100",
+  "materialNumber": "MAT-ROUTER-01",
+  "urgency": "HIGH",
+  "description": "Barcode scanners in picking area dropping packets during shift handoff."
+}
+
+### 7. Attempt Create with Invalid Customer (Expect 400 Bad Request)
+POST http://localhost:4004/odata/v4/incident/Incidents
+Content-Type: application/json
+
+{
+  "title": "Minor label misprint",
+  "customerNumber": "X",
+  "urgency": "LOW"
+}
+
+### 8. Escalate an Incident (triggers .on('escalate') bound action)
+POST http://localhost:4004/odata/v4/incident/Incidents(10000000-0000-0000-0000-000000000002)/IncidentService.escalate
+Content-Type: application/json
+
+{
+  "reason": "Customer threatened to withhold invoice payment."
+}

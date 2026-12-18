@@ -1,0 +1,31 @@
+# Custom exclusion: Exclude everything under journey/
+/journey/
+
+# Dependencies
+**/node_modules/
+
+# Build & Generation Outputs
+**/gen/
+**/target/
+**/_out/
+**/.cds/
+
+# Local Configuration, Private Variables, & SQLite Databases
+**/.cdsrc-private.json
+**/default-*.json
+**/*.sqlite
+**/.env
+
+# MTA Deployment Archives
+**/mta_archives/
+**/*_mta_build_tmp
+**/*.mtar
+
+# @cap-js/cds-typer
+**/@cds-models
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
